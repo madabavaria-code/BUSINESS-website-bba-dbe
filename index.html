@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal resume website of Yatharth Sharma — BBA student at DTU and BBA DBE student at IIM Bangalore.">
+  <title>Yatharth Sharma | Personal Resume</title>
+
+  <!-- Google Fonts: Editorial Serif + Modern Sans-Serif pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheet (relative path following clean file organization) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+  <!-- Sticky Navigation Bar using Flexbox -->
+  <header id="site-header">
+    <div class="container navbar">
+      <a href="#top" class="brand" aria-label="Go to top">
+        <span class="brand-mark">YS</span>
+        <span class="brand-text">Yatharth Sharma</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="section-kicker">Undergraduate Portfolio &amp; Resume</p>
+          <h1>Yatharth Sharma</h1>
+          <p class="hero-subtitle">
+            Concurrent undergraduate in <strong>Business Administration (DTU)</strong> and
+            <strong>Digital Business &amp; Entrepreneurship (IIM Bangalore)</strong>.
+          </p>
+          <p class="hero-summary">
+            Based in Ghaziabad, Delhi NCR. Focused on market research, digital strategy,
+            structured analysis, and clear problem-solving across business and web projects.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Selected Work</a>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+          </div>
+
+          <ul class="quick-links" aria-label="Social and contact links">
+            <!-- REPLACE these placeholder URLs and email with your real links before final submission -->
+            <li><a href="mailto:your.email@example.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+
+        <figure class="avatar-frame">
+          <!-- To use a real photo later, drop profile.jpg into assets/ and update the src below -->
+          <img src="assets/profile-avatar.png" alt="Minimalist YS monogram avatar for Yatharth Sharma" width="280" height="280">
+          <span class="status-badge">Open to Remote Roles</span>
+          <figcaption class="avatar-caption">Ghaziabad / Delhi NCR, India</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Quick Highlights Strip -->
+    <aside class="info-strip" aria-label="Academic snapshot">
+      <div class="container strip-grid">
+        <div class="strip-item">
+          <span class="strip-label">Primary Degrees</span>
+          <span class="strip-value">DTU &amp; IIM Bangalore</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">Expected Graduation</span>
+          <span class="strip-value">May &amp; Sep 2028</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">Core Focus</span>
+          <span class="strip-value">Research &amp; Digital Strategy</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">Languages</span>
+          <span class="strip-value">English, Hindi, Italian*</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container about-layout">
+        <div class="section-heading">
+          <p class="section-kicker">01 &mdash; Profile</p>
+          <h2>About Me</h2>
+        </div>
+        <div class="about-body">
+          <p>
+            I am a second-year undergraduate balancing two complementary business degrees: a traditional
+            on-campus <abbr title="Bachelor of Business Administration">BBA</abbr> at Delhi Technological University
+            and an online <abbr title="Digital Business and Entrepreneurship">DBE</abbr> programme at the Indian
+            Institute of Management Bangalore. That mix keeps one foot grounded in foundational management theory
+            and the other in digital-first ventures, analytics, and web tools.
+          </p>
+          <p>
+            Outside coursework, I enjoy primary consumer research, structured writing, and building practical
+            digital projects. I am particularly drawn to remote research and digital strategy roles where
+            curiosity, clear communication, and clean execution matter most.
+          </p>
+          <div class="interest-row">
+            <span class="interest-label">Personal Interests:</span>
+            <ul class="chip-list">
+              <li class="interest-chip">Ancient Roman &amp; Egyptian History</li>
+              <li class="interest-chip">Audiophile Audio Hardware</li>
+              <li class="interest-chip">Chess History</li>
+              <li class="interest-chip">Endurance Running</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section (Structured HTML Table) -->
+    <section id="education" class="section section-tinted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">02 &mdash; Academics</p>
+          <h2>Education &amp; Qualifications</h2>
+          <p class="section-intro">Academic milestones structured in a tabular layout for quick scanning.</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="edu-table">
+            <caption>Summary of Academic Qualifications (2025 &ndash; 2028)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Programme / Qualification</th>
+                <th scope="col">Institution</th>
+                <th scope="col">Mode &amp; Location</th>
+                <th scope="col">Timeline</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BBA in Digital Business &amp; Entrepreneurship</strong></td>
+                <td>Indian Institute of Management Bangalore (IIMB)</td>
+                <td>Online &bull; Bengaluru</td>
+                <td><time datetime="2025">2025</time> &ndash; <time datetime="2028-09">Sep 2028</time></td>
+                <td><span class="table-badge">Ongoing</span></td>
+              </tr>
+              <tr>
+                <td><strong>Bachelor of Business Administration (BBA)</strong></td>
+                <td>Delhi Technological University (DTU)</td>
+                <td>Full-time &bull; New Delhi</td>
+                <td><time datetime="2025">2025</time> &ndash; <time datetime="2028-05">May 2028</time></td>
+                <td><span class="table-badge">Ongoing</span></td>
+              </tr>
+              <tr>
+                <td><strong>Senior Secondary (Grades I &ndash; XII)</strong></td>
+                <td>Cambridge School, Indirapuram</td>
+                <td>Full-time &bull; Ghaziabad</td>
+                <td>Completed <time datetime="2025">2025</time></td>
+                <td><span class="table-badge table-badge-done">Completed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Engagement Section (CSS Grid Cards) -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">03 &mdash; Experience &amp; Work</p>
+          <h2>Projects, Research &amp; Highlights</h2>
+          <p class="section-intro">Selected academic research, product concepts, and campus engagements.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="project-card">
+            <div class="card-meta">
+              <span class="card-tag">Market Research</span>
+              <time datetime="2026-09">Sep 2026</time>
+            </div>
+            <h3>Budget Wired IEM Market Report</h3>
+            <p>
+              Designed and circulated a primary Google Forms survey studying consumer preferences,
+              information channels, and feature valuation in the budget wired in-ear monitor market,
+              synthesising responses into a formal research report.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="card-meta">
+              <span class="card-tag">Conclave Delegate</span>
+              <time datetime="2026-09">Sep 2026</time>
+            </div>
+            <h3>Nutrition &amp; Climate Goals Conclave</h3>
+            <p>
+              Attended the National Conclave on Nutrition and Climate Goals 2026 at the Indian
+              Institute of Technology Delhi as a delegate, engaging with discussions linking food
+              systems and sustainability targets.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="card-meta">
+              <span class="card-tag">Product Concept</span>
+              <time datetime="2026-10">Oct 2026</time>
+            </div>
+            <h3>E-Commerce Price Tracker Scope</h3>
+            <p>
+              Explored feature requirements and cross-platform architecture for a price-tracking
+              utility tailored to Indian online storefronts as a planned software portfolio build.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="card-meta">
+              <span class="card-tag">Web UX Study</span>
+              <time datetime="2026-11">Nov 2026</time>
+            </div>
+            <h3>Video Curation Interface Concept</h3>
+            <p>
+              Mapped out single-page layout architecture and modal playback design patterns for a
+              specialty video curation platform, focusing on clutter-free discovery and navigation.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="card-meta">
+              <span class="card-tag">Campus Pilot</span>
+              <time datetime="2026-10">Oct 2026</time>
+            </div>
+            <h3>APAAR Vidyarthi Card Feedback</h3>
+            <p>
+              Participated in the pilot rollout and structured feedback survey for the APAAR
+              Vidyarthi Prepaid Card initiative at Delhi Technological University.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="card-meta">
+              <span class="card-tag">Athletics</span>
+              <time datetime="2025">2025</time>
+            </div>
+            <h3>PNB CyberRun Half Marathon</h3>
+            <p>
+              Completed the 5 km Open Bracket run at the Punjab National Bank CyberRun Half Marathon,
+              applying steady home-based conditioning and pacing discipline.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Languages Section -->
+    <section id="skills" class="section section-tinted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">04 &mdash; Capabilities</p>
+          <h2>Skills &amp; Languages</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-panel">
+            <h3>Strategy &amp; Research</h3>
+            <ul class="clean-list">
+              <li>Market Research &amp; Secondary Analysis</li>
+              <li>Primary Survey Design (Google Forms)</li>
+              <li>Digital Presence Strategy</li>
+              <li>Digital Outlook Mapping</li>
+            </ul>
+          </div>
+
+          <div class="skill-panel">
+            <h3>Tools &amp; Technical</h3>
+            <ul class="clean-list">
+              <li>HTML5 &amp; CSS3 (Responsive Layout, Flex &amp; Grid)</li>
+              <li>Microsoft Excel (Entry-Level Analysis)</li>
+              <li>Data Visualisation &amp; Structured Reporting</li>
+              <li>Graphics &amp; Basic Video Editing</li>
+            </ul>
+          </div>
+
+          <div class="skill-panel">
+            <h3>Languages</h3>
+            <ul class="clean-list">
+              <li><strong>English</strong> &mdash; Native Fluency</li>
+              <li><strong>Hindi</strong> &mdash; Native Fluency</li>
+              <li><strong>Italian</strong> &mdash; Conversational Practice (A2/B1 target)</li>
+              <li><strong>German</strong> &mdash; Introductory</li>
+            </ul>
+          </div>
+        </div>
+        <p class="footnote">*Currently learning Italian (targeting CILS A2 / B1-B2 proficiency) alongside introductory German.</p>
+      </div>
+    </section>
+
+    <!-- Contact Section (Interactive HTML Form) -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="section-kicker">05 &mdash; Connect</p>
+          <h2>Get in Touch</h2>
+          <p>
+            Interested in collaborating on a research project, remote digital assignment,
+            or academic initiative? Send a quick message using the form, or reach out directly.
+          </p>
+          <ul class="contact-details">
+            <li><strong>Location:</strong> Ghaziabad / Delhi NCR, India</li>
+            <li><strong>Email:</strong> <a href="mailto:your.email@example.com">your.email@example.com</a></li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">linkedin.com/in/your-profile</a></li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener noreferrer">github.com/YOUR-USERNAME</a></li>
+          </ul>
+        </div>
+
+        <!-- Static HTML Form using mailto (can be swapped for a Formspree endpoint later) -->
+        <form class="contact-form" action="mailto:your.email@example.com" method="post" enctype="text/plain">
+          <fieldset>
+            <legend>Send a Message</legend>
+
+            <div class="form-group">
+              <label for="sender-name">Full Name</label>
+              <input type="text" id="sender-name" name="name" placeholder="e.g., Ananya Verma" required>
+            </div>
+
+            <div class="form-group">
+              <label for="sender-email">Email Address</label>
+              <input type="email" id="sender-email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="inquiry-type">Reason for Reaching Out</label>
+              <select id="inquiry-type" name="topic">
+                <option value="research">Research / Academic Collaboration</option>
+                <option value="remote-role">Remote Digital / Internship Role</option>
+                <option value="feedback">Website Feedback</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" rows="4" placeholder="Write a short note..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+            <p class="form-note">Note: Because this site runs on static GitHub Pages, submitting opens your default mail client.</p>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Yatharth Sharma. Built with semantic HTML5 and custom CSS3.</p>
+      <a href="#top" class="footer-top-link">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Fixed-position Quick Return-to-Top Anchor -->
+  <a href="#top" class="back-to-top" aria-label="Back to top">&uarr;</a>
+
+</body>
+</html>
