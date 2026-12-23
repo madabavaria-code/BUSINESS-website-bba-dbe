@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kala & Crumb | Artisanal Eggless Bakery — Indirapuram, Ghaziabad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdf8f3;
+      --surface: #ffffff;
+      --surface-alt: #f5ede3;
+      --ink: #2a1d17;
+      --ink-muted: #695449;
+      --accent: #b85d3b;
+      --accent-dark: #934528;
+      --accent-soft: #f4e2d8;
+      --border: #e6d7c8;
+      --success: #2d6a4f;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(42, 29, 23, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 248, 243, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+      margin-bottom: 1.2rem;
+      color: var(--ink);
+    }
+
+    .hero h1 em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin-bottom: 2rem;
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.2rem;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 1.4rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      font-family: 'Playfair Display', serif;
+      color: var(--ink);
+    }
+
+    .stat span {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .hero-card-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-card p {
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .special-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.95rem;
+    }
+
+    .special-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 2.8rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3vw, 2.55rem);
+      margin-bottom: 0.7rem;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      box-shadow: 0 4px 16px rgba(42, 29, 23, 0.04);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Menu */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .menu-cat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .menu-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .menu-card p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .add-btn {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: none;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.7rem;
+    }
+
+    .stars {
+      color: #d97706;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .review-card p {
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .reviewer {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* Contact & Order Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .info-panel {
+      background: var(--ink);
+      color: #fdf8f3;
+      border-radius: 16px;
+      padding: 2.2rem;
+    }
+
+    .info-panel h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .info-panel p {
+      color: #dfd2c5;
+      margin-bottom: 1.6rem;
+      font-size: 0.95rem;
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .info-list strong {
+      display: block;
+      color: #f4c6a8;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.15rem;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.14);
+    }
+
+    .form-status {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      background: #eaf5ef;
+      color: var(--success);
+      border: 1px solid #b7dfc9;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-grid, .menu-grid, .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        flex-direction: column;
+        padding: 1.2rem;
+        border-bottom: 1px solid var(--border);
+        gap: 1rem;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .about-grid, .menu-grid, .reviews-grid, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 2.8rem 0 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">Kala <span>&</span> Crumb</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#order" class="btn btn-primary">Pre-Order</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">100% Eggless &middot; Indirapuram, Ghaziabad</span>
+          <h1>Small-Batch Bakes, <em>Fresh Out</em> Every Morning.</h1>
+          <p>
+            Kala &amp; Crumb is a neighbourhood artisanal bakery in Indirapuram crafting eggless sourdough loaves, Belgian chocolate celebration cakes, and warm tea-time bakes with real butter and zero preservatives.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Explore Today's Menu</a>
+            <a href="#order" class="btn btn-outline">Custom Cake Inquiry</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>4.9 / 5</strong>
+              <span>Local Customer Rating</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Pure Veg &amp; Eggless</span>
+            </div>
+            <div class="stat">
+              <strong>24 hrs</strong>
+              <span>Custom Cake Notice</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-tag">Today's Oven Schedule</div>
+          <h3>Weekend Specials</h3>
+          <p>Baked fresh in limited batches. Reserve your slice or loaf before they sell out.</p>
+          <div class="special-item">
+            <span>Sea-Salt Dark Chocolate Babka</span>
+            <span class="price">&#8377;380</span>
+          </div>
+          <div class="special-item">
+            <span>Classic Country Sourdough Loaf</span>
+            <span class="price">&#8377;290</span>
+          </div>
+          <div class="special-item">
+            <span>Roasted Garlic &amp; Rosemary Focaccia</span>
+            <span class="price">&#8377;260</span>
+          </div>
+          <div class="special-item">
+            <span>Belgian Chocolate Truffle Cake (500g)</span>
+            <span class="price">&#8377;750</span>
+          </div>
+          <div style="margin-top: 1.4rem;">
+            <a href="#order" class="btn btn-primary" style="width: 100%;">Reserve from Today's Batch</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Indirapuram Loves Our Oven</h2>
+          <p>No artificial premixes, no cold-storage sponges—just honest ingredients baked close to home.</p>
+        </div>
+        <div class="about-grid">
+          <div class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>100% Eggless Craft</h3>
+            <p>Every cake, cookie, and pastry is developed from scratch to be strictly vegetarian without sacrificing soft crumb or rich flavour.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Baked to Order</h3>
+            <p>Celebration cakes are frosted only a few hours before pickup so they arrive fresh at your table, never dry from display shelves.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Easy Local Pickup</h3>
+            <p>Located near Swarna Jayanti Park with quick evening pickup slots and pre-order confirmation right through our inquiry form.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Signature Menu</h2>
+          <p>Filter by category and tap <strong>Select</strong> on any item to pre-fill your pre-order inquiry below.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Menu Categories">
+          <button class="filter-btn active" data-filter="all">All Items</button>
+          <button class="filter-btn" data-filter="cakes">Cakes</button>
+          <button class="filter-btn" data-filter="breads">Artisan Breads</button>
+          <button class="filter-btn" data-filter="pastries">Cookies &amp; Bites</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <article class="menu-card" data-category="cakes">
+            <div>
+              <div class="menu-top">
+                <span class="menu-cat">Cakes</span>
+                <span class="price">&#8377;750</span>
+              </div>
+              <h3>Belgian Chocolate Truffle</h3>
+              <p>Rich 55% dark chocolate ganache layered over moist eggless cocoa sponge. Serves 4–6.</p>
+            </div>
+            <div class="menu-footer">
+              <span>500g / 1kg available</span>
+              <button class="add-btn" data-item="Belgian Chocolate Truffle Cake (₹750)">Select</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="cakes">
+            <div>
+              <div class="menu-top">
+                <span class="menu-cat">Cakes</span>
+                <span class="price">&#8377;820</span>
+              </div>
+              <h3>Classic Red Velvet</h3>
+              <p>Velvety crimson sponge paired with whipped vanilla cream cheese frosting and white chocolate curls.</p>
+            </div>
+            <div class="menu-footer">
+              <span>500g / 1kg available</span>
+              <button class="add-btn" data-item="Classic Red Velvet Cake (₹820)">Select</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="breads">
+            <div>
+              <div class="menu-top">
+                <span class="menu-cat">Artisan Breads</span>
+                <span class="price">&#8377;290</span>
+              </div>
+              <h3>Country Sourdough Loaf</h3>
+              <p>Naturally leavened for 28 hours with a crackling blistered crust and soft, tangy crumb.</p>
+            </div>
+            <div class="menu-footer">
+              <span>600g whole loaf</span>
+              <button class="add-btn" data-item="Country Sourdough Loaf (₹290)">Select</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="breads">
+            <div>
+              <div class="menu-top">
+                <span class="menu-cat">Artisan Breads</span>
+                <span class="price">&#8377;260</span>
+              </div>
+              <h3>Garlic Rosemary Focaccia</h3>
+              <p>Fluffy olive-oil flatbread dimpled with slow-roasted garlic cloves, fresh rosemary, and flaky salt.</p>
+            </div>
+            <div class="menu-footer">
+              <span>Serves 3–4</span>
+              <button class="add-btn" data-item="Garlic Rosemary Focaccia (₹260)">Select</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="pastries">
+            <div>
+              <div class="menu-top">
+                <span class="menu-cat">Cookies &amp; Bites</span>
+                <span class="price">&#8377;380</span>
+              </div>
+              <h3>Dark Chocolate Babka</h3>
+              <p>Braided brioche-style sweet bread swirled with dark chocolate fudge and toasted hazelnuts.</p>
+            </div>
+            <div class="menu-footer">
+              <span>Full loaf (6 slices)</span>
+              <button class="add-btn" data-item="Dark Chocolate Babka (₹380)">Select</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="pastries">
+            <div>
+              <div class="menu-top">
+                <span class="menu-cat">Cookies &amp; Bites</span>
+                <span class="price">&#8377;320</span>
+              </div>
+              <h3>Brown-Butter Choco Chunk Box</h3>
+              <p>Box of 4 thick bakery-style cookies with caramelized edges, gooey centres, and sea salt.</p>
+            </div>
+            <div class="menu-footer">
+              <span>Box of 4</span>
+              <button class="add-btn" data-item="Brown-Butter Choco Chunk Box (₹320)">Select</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Loved by Our Regulars</h2>
+          <p>Real feedback from families across Vaishali, Indirapuram, and Vasundhara.</p>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"The Belgian Chocolate Truffle was honestly the richest eggless cake we have ever had. Not overly sweet—everyone asked where we ordered it from."</p>
+            <div class="reviewer">— Ananya M., Indirapuram</div>
+          </div>
+          <div class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Their rosemary focaccia and sourdough have become a Sunday staple at our house. Always warm and super crisp on the outside."</p>
+            <div class="reviewer">— Rohan V., Vaishali Sector 4</div>
+          </div>
+          <div class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Ordered a custom Red Velvet cake on short notice. Ready on time, packed neatly, and tasted fresh right out of the box."</p>
+            <div class="reviewer">— Priya S., Vasundhara</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="container contact-grid">
+        <div class="info-panel">
+          <h3>Visit or Pre-Order</h3>
+          <p>Send us an inquiry for celebration cakes, weekend bread batches, or bulk gift boxes. We confirm every slot within 2 hours.</p>
+          <ul class="info-list">
+            <li>
+              <strong>Bakery Pickup</strong>
+              Shop 14, Ground Floor, Shakti Khand II, Indirapuram, Ghaziabad, UP 201014
+            </li>
+            <li>
+              <strong>Opening Hours</strong>
+              Tuesday – Sunday: 9:00 AM to 8:30 PM (Closed Mondays)
+            </li>
+            <li>
+              <strong>Phone / WhatsApp</strong>
+              +91 98765 43210
+            </li>
+            <li>
+              <strong>Email</strong>
+              orders@kalaandcrumb.in
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <h3 style="font-size: 1.5rem; margin-bottom: 0.4rem;">Pre-Order &amp; Custom Inquiry</h3>
+          <p style="color: var(--ink-muted); font-size: 0.92rem; margin-bottom: 1.4rem;">
+            Fill in your details below to reserve your bake. No advance payment needed on this form.
+          </p>
+
+          <form id="orderForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="custName">Full Name *</label>
+                <input type="text" id="custName" required placeholder="e.g., Aarav Gupta" />
+              </div>
+              <div class="form-group">
+                <label for="custPhone">Phone Number *</label>
+                <input type="tel" id="custPhone" required pattern="[0-9+\s-]{10,15}" placeholder="+91 98XXX XXXXX" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="itemSelect">Item / Category *</label>
+                <select id="itemSelect" required>
+                  <option value="">Choose an item...</option>
+                  <option value="Belgian Chocolate Truffle Cake (₹750)">Belgian Chocolate Truffle Cake (&#8377;750)</option>
+                  <option value="Classic Red Velvet Cake (₹820)">Classic Red Velvet Cake (&#8377;820)</option>
+                  <option value="Country Sourdough Loaf (₹290)">Country Sourdough Loaf (&#8377;290)</option>
+                  <option value="Garlic Rosemary Focaccia (₹260)">Garlic Rosemary Focaccia (&#8377;260)</option>
+                  <option value="Dark Chocolate Babka (₹380)">Dark Chocolate Babka (&#8377;380)</option>
+                  <option value="Brown-Butter Choco Chunk Box (₹320)">Brown-Butter Choco Chunk Box (&#8377;320)</option>
+                  <option value="Custom Celebration Cake">Custom Celebration Cake</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pickupDate">Preferred Pickup Date *</label>
+                <input type="date" id="pickupDate" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Custom Message or Notes</label>
+              <textarea id="notes" rows="3" placeholder="Cake inscription, flavour tweaks, or preferred pickup time..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Pre-Order Inquiry</button>
+            <div class="form-status" id="formStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Kala &amp; Crumb Artisanal Bakery, Indirapuram. Built with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Menu category filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        menuCards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // "Select" button pre-fills the pre-order dropdown and scrolls smoothly
+    const itemSelect = document.getElementById('itemSelect');
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        itemSelect.value = btn.dataset.item;
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        itemSelect.focus();
+      });
+    });
+
+    // Default minimum date to today
+    const pickupDate = document.getElementById('pickupDate');
+    pickupDate.min = new Date().toISOString().split('T')[0];
+
+    // Working client-side form validation & confirmation
+    const orderForm = document.getElementById('orderForm');
+    const formStatus = document.getElementById('formStatus');
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const item = itemSelect.value;
+      const date = pickupDate.value;
+      const refId = 'KC-' + Math.floor(1000 + Math.random() * 9000);
+
+      formStatus.textContent = `Thank you, ${name}! Your pre-order inquiry (${refId}) for "${item}" on ${date} has been recorded. We will confirm your pickup slot shortly.`;
+      formStatus.style.display = 'block';
+      orderForm.reset();
+    });
+  </script>
+</body>
+</html>
